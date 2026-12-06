@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Personal Profile - Austin Bronson</title>
+    <style>
+        /* Body background color and font style */
+        body {
+            background-color: #e6e6e6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #444444;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        /* Two-column resume/profile container using a layout table */
+        .main-layout {
+            width: 820px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-collapse: collapse;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Left Dark Charcoal Column */
+        .left-column {
+            width: 36%;
+            background-color: #222222;
+            color: #d4d4d4;
+            vertical-align: top;
+            padding: 0;
+        }
+
+        /* Profile Picture styling (top-left flush with subtle rounded bottom corner) */
+        .profile-pic {
+            width: 100%;
+            height: 290px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 4px solid #fff000;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .left-content {
+            padding: 30px 28px;
+        }
+
+        /* Left column section headings */
+        .left-column h2 {
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: 400;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 10px;
+            margin-bottom: 18px;
+        }
+
+        .left-column p {
+            font-size: 13px;
+            line-height: 1.65;
+            color: #cccccc;
+            margin-bottom: 20px;
+        }
+
+        /* Personal Information Unordered List inside Left Column */
+        .info-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0 0 25px 0;
+            font-size: 13px;
+        }
+
+        .info-list li {
+            margin-bottom: 12px;
+            color: #cccccc;
+        }
+
+        .info-list strong {
+            color: #ffffff;
+            display: inline-block;
+            width: 115px;
+        }
+
+        /* Skill bar visual styling matching the image */
+        .bar-bg {
+            display: inline-block;
+            width: 110px;
+            height: 4px;
+            background-color: #555555;
+            vertical-align: middle;
+        }
+
+        .bar-fill {
+            height: 4px;
+            background-color: #d4d4d4;
+        }
+
+        /* Right White Column */
+        .right-column {
+            width: 64%;
+            background-color: #ffffff;
+            vertical-align: top;
+            padding: 45px 40px;
+        }
+
+        /* Centered Main Heading with Yellow Highlight Banner */
+        .header-section {
+            text-align: center;
+            margin-bottom: 35px;
+            padding-bottom: 15px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 38px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: #2b2b2b;
+            text-transform: uppercase;
+            margin: 0 auto 8px auto;
+            display: inline-block;
+            padding: 0 18px;
+            /* Creates the signature yellow stripe behind the bottom half of the name */
+            background: linear-gradient(to bottom, transparent 58%, #fff000 58%, #fff000 92%, transparent 92%);
+        }
+
+        h3 {
+            text-align: center;
+            font-size: 13px;
+            font-weight: 400;
+            color: #777777;
+            letter-spacing: 1px;
+            margin: 4px 0 12px 0;
+        }
+
+        /* Contact Information Links */
+        .contact-details {
+            text-align: center;
+            font-size: 12px;
+            color: #888888;
+            line-height: 1.8;
+        }
+
+        .contact-details a {
+            color: #555555;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-details a:hover {
+            text-decoration: underline;
+            color: #000000;
+        }
+
+        /* Right Column Sections */
+        .section {
+            margin-top: 25px;
+            margin-bottom: 25px;
+            padding: 5px 0;
+        }
+
+        .right-column h2 {
+            font-size: 22px;
+            font-weight: 400;
+            letter-spacing: 3px;
+            color: #333333;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            border-bottom: 1px solid #eeeeee;
+            padding-bottom: 6px;
+        }
+
+        .item-title {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #555555;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .right-column p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #777777;
+            margin-top: 0;
+            margin-bottom: 18px;
+        }
+
+        /* Achievement GIF styling */
+        .achievement-gif {
+            width: 240px;
+            border-radius: 8px;
+            border: 2px solid #222222;
+            display: block;
+            margin: 10px 0 15px 0;
+        }
+
+        /* Styled Table for Education / Achievements */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+
+        .data-table th, .data-table td {
+            border: 1px solid #dddddd;
+            padding: 8px 10px;
+            text-align: left;
+        }
+
+        .data-table th {
+            background-color: #222222;
+            color: #ffffff;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        /* Clickable Social Media Icons */
+        .social-links {
+            margin-top: 20px;
+            text-align: center;
+            padding-top: 15px;
+            border-top: 1px solid #eeeeee;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin: 0 8px;
+        }
+
+        .social-links img {
+            width: 28px;
+            height: 28px;
+            border-radius: 4px;
+            border: 1px solid #cccccc;
+        }
+    </style>
+</head>
+<body>
+
+    <table class="main-layout">
+        <tr>
+            <!-- LEFT DARK COLUMN -->
+            <td class="left-column">
+                <!-- 2. Profile Picture -->
+                <img src="profile.jpg" alt="Profile Picture" class="profile-pic">
+
+                <div class="left-content">
+                    <!-- 3. About Me Section -->
+                    <h2>ABOUT ME</h2>
+                    <p>
+                        I am a dedicated web design student with a strong eye for clean, minimalist layouts. 
+                        I enjoy turning ideas into functional webpages using HTML and CSS while continuously 
+                        improving my creative and technical skills.
+                    </p>
+
+                    <!-- 4. Personal Information List (at least 5 details) -->
+                    <h2>PERSONAL INFO</h2>
+                    <ul class="info-list">
+                        <li><strong>Birthday:</strong> jan 12, 2008</li>
+                        <li><strong>Hobbies:</strong> Web Design, video editing </li>
+                        <li><strong>Favorite Food:</strong> Grilled Salmon</li>
+                        <li><strong>Favorite Color:</strong> Charcoal &amp; Yellow</li>
+                        <li>
+                            <strong>Graphic Design:</strong>
+                            <span class="bar-bg"><span class="bar-fill" style="display:block; width:85%;"></span></span>
+                        </li>
+                        <li>
+                            <strong>Web Develop:</strong>
+                            <span class="bar-bg"><span class="bar-fill" style="display:block; width:75%;"></span></span>
+                        </li>
+                    </ul>
+                </div>
+            </td>
+
+            <!-- RIGHT WHITE COLUMN -->
+            <td class="right-column">
+                <!-- 1. Heading Section -->
+                <div class="header-section">
+                    <h1>AUSTIN BRONSON</h1>
+                    <h3>Web Designer &amp; Front-End Developer</h3>
+
+                    <!-- 5. Contact Information -->
+                    <div class="contact-details">
+                        4710 Bus Boulevard, Flintstone, GA 30725<br>
+                        Phone: +(63) 095 1440 5275 | 
+                        Email: <a href="https://myaccount.google.com/?utm_source=OGB&utm_medium=app&authuser=0">cn.demonteverde@spamast.edu.ph</a><br>
+                        Facebook: <a href="https://www.facebook.com" target="_blank">facebook.com/austinbronson</a>
+                    </div>
+                </div>
+
+                <!-- 6. Achievements Section (with GIF & Table) -->
+                <div class="section">
+                    <h2>ACHIEVEMENTS</h2>
+                    <div class="item-title">WEB DESIGN COMPETITION WINNER (2026)</div>
+                    <p>
+                        Awarded 1st Place for building a responsive personal portfolio webpage using clean HTML5 and CSS3 styling.
+                    </p>
+
+                    <!-- Achievement GIF -->
+                    <img src="achievement.gif" alt="Achievement GIF" class="achievement-gif">
+
+                    <!-- Table Requirement -->
+                    <table class="data-table">
+                        <tr>
+                            <th>Year</th>
+                            <th>Milestone / Award</th>
+                        </tr>
+                        <tr>
+                            <td>2026</td>
+                            <td>1st Place – Best Personal Webpage Design</td>
+                        </tr>
+                        <tr>
+                            <td>2025</td>
+                            <td>Dean's Lister – Information Technology</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Education Section (matching the layout structure) -->
+                <div class="section">
+                    <h2>EDUCATION</h2>
+                    <div class="item-title">HIGH SCHOOL OF DESIGN (2021 - 2025)</div>
+                    <p>
+                        Completed specialized coursework in visual communication, typography, and introductory web development.
+                    </p>
+                </div>
+
+                <!-- 7. Social Media Clickable Icons -->
+                <div class="social-links">
+                    <a href="https://www.facebook.com" target="_blank" title="Facebook">
+                        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook">
+                    </a>
+                    <a href="https://www.instagram.com" target="_blank" title="Instagram">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
+                    </a>
+                    <a href="https://www.linkedin.com" target="_blank" title="LinkedIn">
+                        <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn">
+                    </a>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Personal Profile - Austin Bronson</title>
+    <style>
+        /* Body background color and font style */
+        body {
+            background-color: #e6e6e6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #444444;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        /* Two-column resume/profile container using a layout table */
+        .main-layout {
+            width: 820px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-collapse: collapse;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Left Dark Charcoal Column */
+        .left-column {
+            width: 36%;
+            background-color: #222222;
+            color: #d4d4d4;
+            vertical-align: top;
+            padding: 0;
+        }
+
+        /* Profile Picture styling (top-left flush with subtle rounded bottom corner) */
+        .profile-pic {
+            width: 100%;
+            height: 290px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 4px solid #fff000;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .left-content {
+            padding: 30px 28px;
+        }
+
+        /* Left column section headings */
+        .left-column h2 {
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: 400;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 10px;
+            margin-bottom: 18px;
+        }
+
+        .left-column p {
+            font-size: 13px;
+            line-height: 1.65;
+            color: #cccccc;
+            margin-bottom: 20px;
+        }
+
+        /* Personal Information Unordered List inside Left Column */
+        .info-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0 0 25px 0;
+            font-size: 13px;
+        }
+
+        .info-list li {
+            margin-bottom: 12px;
+            color: #cccccc;
+        }
+
+        .info-list strong {
+            color: #ffffff;
+            display: inline-block;
+            width: 115px;
+        }
+
+        /* Skill bar visual styling matching the image */
+        .bar-bg {
+            display: inline-block;
+            width: 110px;
+            height: 4px;
+            background-color: #555555;
+            vertical-align: middle;
+        }
+
+        .bar-fill {
+            height: 4px;
+            background-color: #d4d4d4;
+        }
+
+        /* Right White Column */
+        .right-column {
+            width: 64%;
+            background-color: #ffffff;
+            vertical-align: top;
+            padding: 45px 40px;
+        }
+
+        /* Centered Main Heading with Yellow Highlight Banner */
+        .header-section {
+            text-align: center;
+            margin-bottom: 35px;
+            padding-bottom: 15px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 38px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: #2b2b2b;
+            text-transform: uppercase;
+            margin: 0 auto 8px auto;
+            display: inline-block;
+            padding: 0 18px;
+            /* Creates the signature yellow stripe behind the bottom half of the name */
+            background: linear-gradient(to bottom, transparent 58%, #fff000 58%, #fff000 92%, transparent 92%);
+        }
+
+        h3 {
+            text-align: center;
+            font-size: 13px;
+            font-weight: 400;
+            color: #777777;
+            letter-spacing: 1px;
+            margin: 4px 0 12px 0;
+        }
+
+        /* Contact Information Links */
+        .contact-details {
+            text-align: center;
+            font-size: 12px;
+            color: #888888;
+            line-height: 1.8;
+        }
+
+        .contact-details a {
+            color: #555555;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-details a:hover {
+            text-decoration: underline;
+            color: #000000;
+        }
+
+        /* Right Column Sections */
+        .section {
+            margin-top: 25px;
+            margin-bottom: 25px;
+            padding: 5px 0;
+        }
+
+        .right-column h2 {
+            font-size: 22px;
+            font-weight: 400;
+            letter-spacing: 3px;
+            color: #333333;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            border-bottom: 1px solid #eeeeee;
+            padding-bottom: 6px;
+        }
+
+        .item-title {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #555555;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .right-column p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #777777;
+            margin-top: 0;
+            margin-bottom: 18px;
+        }
+
+        /* Achievement GIF styling */
+        .achievement-gif {
+            width: 240px;
+            border-radius: 8px;
+            border: 2px solid #222222;
+            display: block;
+            margin: 10px 0 15px 0;
+        }
+
+        /* Styled Table for Education / Achievements */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+
+        .data-table th, .data-table td {
+            border: 1px solid #dddddd;
+            padding: 8px 10px;
+            text-align: left;
+        }
+
+        .data-table th {
+            background-color: #222222;
+            color: #ffffff;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        /* Clickable Social Media Icons */
+        .social-links {
+            margin-top: 20px;
+            text-align: center;
+            padding-top: 15px;
+            border-top: 1px solid #eeeeee;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin: 0 8px;
+        }
+
+        .social-links img {
+            width: 28px;
+            height: 28px;
+            border-radius: 4px;
+            border: 1px solid #cccccc;
+        }
+    </style>
+</head>
+<body>
+
+    <table class="main-layout">
+        <tr>
+            <!-- LEFT DARK COLUMN -->
+            <td class="left-column">
+                <!-- 2. Profile Picture -->
+                <img src="profile.jpg" alt="Profile Picture" class="profile-pic">
+
+                <div class="left-content">
+                    <!-- 3. About Me Section -->
+                    <h2>ABOUT ME</h2>
+                    <p>
+                        I am a dedicated web design student with a strong eye for clean, minimalist layouts. 
+                        I enjoy turning ideas into functional webpages using HTML and CSS while continuously 
+                        improving my creative and technical skills.
+                    </p>
+
+                    <!-- 4. Personal Information List (at least 5 details) -->
+                    <h2>PERSONAL INFO</h2>
+                    <ul class="info-list">
+                        <li><strong>Birthday:</strong> May 14, 2005</li>
+                        <li><strong>Hobbies:</strong> Web Design, Reading</li>
+                        <li><strong>Favorite Food:</strong> Grilled Salmon</li>
+                        <li><strong>Favorite Color:</strong> Charcoal &amp; Yellow</li>
+                        <li>
+                            <strong>Graphic Design:</strong>
+                            <span class="bar-bg"><span class="bar-fill" style="display:block; width:85%;"></span></span>
+                        </li>
+                        <li>
+                            <strong>Web Develop:</strong>
+                            <span class="bar-bg"><span class="bar-fill" style="display:block; width:75%;"></span></span>
+                        </li>
+                    </ul>
+                </div>
+            </td>
+
+            <!-- RIGHT WHITE COLUMN -->
+            <td class="right-column">
+                <!-- 1. Heading Section -->
+                <div class="header-section">
+                    <h1>AUSTIN BRONSON</h1>
+                    <h3>Web Designer &amp; Front-End Developer</h3>
+
+                    <!-- 5. Contact Information -->
+                    <div class="contact-details">
+                        4710 Bus Boulevard, Flintstone, GA 30725<br>
+                        Phone: +(63) 095 1440 5275 | 
+                        Email: <a href="mailto:contact@yourdomain.com">contact@yourdomain.com</a><br>
+                        Facebook: <a href="https://www.facebook.com" target="_blank">facebook.com/austinbronson</a>
+                    </div>
+                </div>
+
+                <!-- 6. Achievements Section (with GIF & Table) -->
+                <div class="section">
+                    <h2>ACHIEVEMENTS</h2>
+                    <div class="item-title">WEB DESIGN COMPETITION WINNER (2026)</div>
+                    <p>
+                        Awarded 1st Place for building a responsive personal portfolio webpage using clean HTML5 and CSS3 styling.
+                    </p>
+
+                    <!-- Achievement GIF -->
+                    <img src="achievement.gif" alt="Achievement GIF" class="achievement-gif">
+
+                    <!-- Table Requirement -->
+                    <table class="data-table">
+                        <tr>
+                            <th>Year</th>
+                            <th>Milestone / Award</th>
+                        </tr>
+                        <tr>
+                            <td>2026</td>
+                            <td>1st Place – Best Personal Webpage Design</td>
+                        </tr>
+                        <tr>
+                            <td>2025</td>
+                            <td>Dean's Lister – Information Technology</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Education Section (matching the layout structure) -->
+                <div class="section">
+                    <h2>EDUCATION</h2>
+                    <div class="item-title">HIGH SCHOOL OF DESIGN (2021 - 2025)</div>
+                    <p>
+                        Completed specialized coursework in visual communication, typography, and introductory web development.
+                    </p>
+                </div>
+
+                <!-- 7. Social Media Clickable Icons -->
+                <div class="social-links">
+                    <a href="https://www.facebook.com" target="_blank" title="Facebook">
+                        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook">
+                    </a>
+                    <a href="https://www.instagram.com" target="_blank" title="Instagram">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
+                    </a>
+                    <a href="https://www.linkedin.com" target="_blank" title="LinkedIn">
+                        <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn">
+                    </a>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>
+
